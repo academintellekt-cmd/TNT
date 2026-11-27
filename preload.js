@@ -14,5 +14,10 @@ contextBridge.exposeInMainWorld('tnt',{
   striveXFinal:x=>ipcRenderer.send('strivex-final',x),
   striveXRound:x=>ipcRenderer.send('strivex-round',x),
   striveXLobby:x=>ipcRenderer.send('strivex-lobby',x),
-  simulateStriveX:x=>ipcRenderer.send('strivex-simulate',x)
+  simulateStriveX:x=>ipcRenderer.send('strivex-simulate',x),
+  getTechnician:()=>ipcRenderer.invoke('tech-snapshot'),
+  technicianCommand:c=>ipcRenderer.invoke('tech-command',c),
+  onTechnician:cb=>ipcRenderer.on('tech-state',(_e,s)=>cb(s)),
+  onTechnicianEnter:cb=>ipcRenderer.on('technician-enter',()=>cb()),
+  setLanguage:l=>ipcRenderer.send('set-language',l)
 });

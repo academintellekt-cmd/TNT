@@ -17,6 +17,8 @@ const pause=ms=>new Promise(r=>setTimeout(r,ms));
 const timeout=setTimeout(()=>{console.error('Game modes UI timed out');app.exit(1)},32000);
 app.whenReady().then(async()=>{try{
   ipcMain.handle('get-config',()=>cfg);
+  ipcMain.handle('tech-snapshot',()=>({staff:null,blocked:false,settings:{language:'ru',ledPort:'off',sideSwap:false},error:'',ports:[],led:{connected:false},sideTest:null}));
+  ipcMain.on('set-language',()=>{});
   ipcMain.handle('strivex-snapshot',()=>({connected:true,state:'idle'}));
   ipcMain.on('state-update',(_e,s)=>{states.push(s);player.webContents.send('state-update',s)});
   ipcMain.on('strivex-round',(_e,r)=>rounds.push(r));

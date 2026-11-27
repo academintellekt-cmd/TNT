@@ -102,7 +102,7 @@
     if(o.type==='checking')return`<div class="lobby-toast">${esc(s.checking)}</div>`;
     const box=(body,closeable)=>`<div class="lobby-modal" ${closeable?'data-lobby-dismiss':''}><div class="lobby-modal-box">${body}</div></div>`;
     if(o.type==='denied')return box(`<h2>${esc(s[o.reason==='offline'?'offline_scan':o.reason]||o.reason)}</h2><div class="lobby-modal-actions"><button data-lobby-dismiss>${esc(s.ok)}</button></div>`,true);
-    if(o.type==='rules'){const r=v.rules||{title:'',lead:'',steps:[],demoHtml:''};return box(`<h2>${esc(s.rules)} · ${esc(r.title)}</h2><p>${esc(r.lead)}</p>${r.demoHtml||''}<ol>${r.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="lobby-modal-actions"><button data-lobby-dismiss>${esc(s.understood)}</button></div>`,true)}
+    if(o.type==='rules'){const r=v.rules||{title:'',lead:'',steps:[],demoHtml:''};return box(`<h2>${esc(s.rules)} · ${esc(r.title)}</h2><p>${esc(r.lead)}</p>${r.demoHtml||''}<ol>${r.steps.slice(0,2).map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="lobby-modal-actions"><button data-lobby-dismiss>${esc(s.understood)}</button></div>`,true)}
     if(o.type==='profile')return profile(v,s,o);
     if(o.type==='idle')return box(`<h2>${esc(s.stillHere)}</h2><div class="lobby-modal-actions"><button data-lobby-idle="yes">${esc(s.yes)}</button><button class="secondary" data-lobby-idle="no">${esc(s.no)}</button></div>`,false);
     if(o.type==='confirmRemove'){const p=v.players.find(x=>x.uid===o.uid);return box(`<h2>${esc(s.removeQ)}</h2>${p?`<p>${esc(p.name)}</p>`:''}<div class="lobby-modal-actions"><button data-lobby-confirm="yes">${esc(s.yes)}</button><button class="secondary" data-lobby-confirm="no">${esc(s.no)}</button></div>`,false)}

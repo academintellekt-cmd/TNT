@@ -11,7 +11,7 @@
     "check": "eslint . && node --test tests/*.test.js",
     "check:production-ui": "electron scripts/check-production-ui.js",
     "check:game-modes": "electron scripts/check-game-modes.js",
-    "build": "electron-builder --win nsis"
+    "build": "node scripts/build.js"
   },
   "dependencies": {
     "@serialport/parser-readline": "^13.0.0",

@@ -1,0 +1,17 @@
+.technician-root[hidden]{display:none}
+.technician-root{position:fixed;inset:0;z-index:10000;overflow:auto;background:#070e1d;color:#eff6ff;font:16px/1.45 Arial,sans-serif}
+.tech-screen{max-width:1100px;margin:auto;padding:28px}
+.tech-screen button,.tech-screen input,.tech-screen select{font:inherit;border:1px solid #35445f;border-radius:10px;padding:10px 14px;background:#18263e;color:#fff}
+.tech-screen button{cursor:pointer}.tech-screen button:hover{border-color:#61c9ff;background:#233957}.tech-screen button:disabled{cursor:default;opacity:.5}
+.tech-header,.tech-toolbar,.tech-port,.tech-status{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.tech-header{margin-bottom:22px}.tech-header h1{font-size:32px;margin:4px 0}.tech-header small{letter-spacing:3px;color:#7b9bc1}.tech-header p{color:#b5c8df;margin:0}
+.tech-toolbar{padding:18px;background:#101d32;border:1px solid #283d59;border-radius:14px;flex-wrap:wrap}
+.tech-port{margin-top:8px;gap:8px;flex-wrap:wrap}.tech-port select{width:170px}
+.tech-status{justify-content:flex-start;color:#93a9c4;margin:16px 0;flex-wrap:wrap;font-size:14px}.tech-status .connected{color:#54e5ad}
+.tech-sides{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:0 0 18px;padding:16px;border:1px solid #283d59;border-radius:14px;background:#101d32}
+.tech-sides b{font-size:18px}.tech-sides p{margin:4px 0 0;color:#a7bdd6;font-size:14px}.tech-sides-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tech-sides-actions small{color:#93a9c4;font-size:12px;max-width:360px}
+.tech-check{display:flex;align-items:center;gap:8px;font-size:14px;white-space:nowrap}.tech-screen .tech-sides-actions button.secondary{background:#203047}
+.tech-screen footer{padding:22px 0;color:#8ca6c6;font-size:14px;display:grid;gap:10px}.tech-screen footer strong{color:#ffb987}
+.tech-blocked{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.tech-blocked h1{font-size:clamp(28px,5vw,64px)}
+.tech-lang-main,.tech-lang-list button{padding:0;border:0;background:transparent}.tech-lang-list{position:absolute;top:100%;right:0;display:none;flex-direction:column;gap:6px;padding:8px;border:1px solid #35445f;border-radius:12px;background:#0b1628;z-index:5}.tech-language{position:relative}.tech-language.open .tech-lang-list{display:flex}.tech-language .flag{display:block;width:42px;height:28px;border-radius:5px}
+@media(max-width:640px){.tech-screen{padding:18px}.tech-header{flex-direction:column;align-items:flex-start}.tech-sides{align-items:flex-start;flex-direction:column}}

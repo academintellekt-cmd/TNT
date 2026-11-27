@@ -18,6 +18,8 @@ let control,player;
 const timeout=setTimeout(()=>{console.error('Production UI test timed out');app.exit(1)},25000);
 app.whenReady().then(async()=>{
   ipcMain.handle('get-config',()=>cfg);
+  ipcMain.handle('tech-snapshot',()=>({staff:null,blocked:false,settings:{language:'ru',ledPort:'off',sideSwap:false},error:'',ports:[],led:{connected:false},sideTest:null}));
+  ipcMain.on('set-language',()=>{});
   ipcMain.handle('strivex-snapshot',()=>({connected:true,state:'idle'}));
   ipcMain.on('state-update',(_event,state)=>{
     states.push({...state,observedAt:performance.now()});
